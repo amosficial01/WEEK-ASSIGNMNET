@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE KINGS SCHOOL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --accent-color: #28a745;
+            --background-light: #f8f9fa;
+            --background-dark: #343a40;
+            --text-color: #495057;
+            --shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: var(--background-light);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            color: var(--background-dark);
+            margin-top: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* CSS Grid for Main Layout */
+        .grid-container {
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "nav nav"
+                "main sidebar"
+                "footer footer";
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: auto auto 1fr auto;
+            gap: 20px;
+            min-height: calc(100vh - 40px);
+        }
+
+        header, nav, main, aside, footer {
+            padding: 30px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        /* Specific header styles with image */
+        header {
+            grid-area: header;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1200x300/4A90E2/ffffff?text=Academica+Prep+School') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        /* Flexbox for Navigation */
+        nav ul {
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            padding: 10px 15px;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Flexbox for Content Cards */
+        .content-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: var(--background-light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            flex: 1 1 300px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+        }
+
+        .card img {
+            max-width: 100%;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design with Media Queries */
+        /* Tablet Layout (600px and up) */
+        @media (min-width: 600px) and (max-width: 1024px) {
+            .grid-container {
+                grid-template-areas:
+                    "header header"
+                    "nav nav"
+                    "main main"
+                    "sidebar sidebar"
+                    "footer footer";
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile Layout (less than 600px) */
+        @media (max-width: 599px) {
+            .grid-container {
+                grid-template-areas:
+                    "header"
+                    "nav"
+                    "main"
+                    "sidebar"
+                    "footer";
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    
+        /* Keyframe animation for fade-in effect */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container container">
+        <header>
+            <h1>Academica Prep School</h1>
+            <p>Fostering curious minds and future leaders since 1985.</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Academics</a></li>
+                <li><a href="#">Campus Life</a></li>
+                <li><a href="#">Admissions</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section class="about-section">
+                <h2>About THE KINGS SCHOOL</h2>
+                <p>
+                    THE KINGS SCHOOL is a co-educational independent school dedicated to fostering a love of learning and a spirit of inquiry in every student. Our curriculum is designed to challenge students academically while nurturing their creativity, critical thinking, and social responsibility. With small class sizes and a committed faculty, we provide a supportive environment where every student can thrive.
+                </p>
+                <p>
+                    We believe that a well-rounded education extends beyond the classroom. Our extensive extracurricular programs, including arts, athletics, and community service, provide students with opportunities to discover their passions and develop leadership skills.
+                </p>
+            </section>
+            
+            <section class="events-section">
+                <h2>Featured Events</h2>
+                <div class="content-cards">
+                    <div class="card">
+                        <img src="https://placehold.co/300x200/28a745/ffffff?text=Fall+Gala" alt="Fall Gala event photo">
+                        <h3>Fall Gala</h3>
+                        <p>Join us for our annual fundraising event celebrating our community and student achievements.</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://placehold.co/300x200/007bff/ffffff?text=Open+House" alt="Open House event photo">
+                        <h3>Open House</h3>
+                        <p>Discover our campus, meet our faculty, and learn about our academic programs.</p>
+                    </div>
+                    <div class="card">
+                        <img src="https://placehold.co/300x200/6c757d/ffffff?text=Student+Showcase" alt="Student Showcase event photo">
+                        <h3>Student Showcase</h3>
+                        <p>See the incredible work of our students in art, science, and music.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside>
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Request a Tour</a></li>
+                <li><a href="#">Apply Now</a></li>
+                <li><a href="#">School Calendar</a></li>
+            </ul>
+        </aside>
+
+        <footer>
+            <p>&copy; 2024 THE KINGS SCHOOL . All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

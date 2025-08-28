@@ -1,0 +1,170 @@
+/* General Styles */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --accent-color: #28a745;
+    --background-light: #f8f9fa;
+    --background-dark: #343a40;
+    --text-color: #495057;
+    --shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    background-color: var(--background-light);
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    color: var(--background-dark);
+    margin-top: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* CSS Grid for Main Layout */
+.grid-container {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "nav nav"
+        "main sidebar"
+        "footer footer";
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 20px;
+    min-height: calc(100vh - 40px);
+}
+
+header, nav, main, aside, footer {
+    padding: 30px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Specific header styles with image */
+header {
+    grid-area: header;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1200x300/4A90E2/ffffff?text=Academica+Prep+School') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 50px 30px;
+}
+
+/* Flexbox for Navigation */
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    padding: 10px 15px;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Flexbox for Content Cards */
+.content-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    background-color: var(--background-light);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    flex: 1 1 300px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+    color: var(--primary-color);
+}
+
+.card img {
+    max-width: 100%;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+}
+
+/* Responsive Design with Media Queries */
+/* Tablet Layout (600px and up) */
+@media (min-width: 600px) and (max-width: 1024px) {
+    .grid-container {
+        grid-template-areas:
+            "header header"
+            "nav nav"
+            "main main"
+            "sidebar sidebar"
+            "footer footer";
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Layout (less than 600px) */
+@media (max-width: 599px) {
+    .grid-container {
+        grid-template-areas:
+            "header"
+            "nav"
+            "main"
+            "sidebar"
+            "footer";
+        grid-template-columns: 1fr;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Keyframe animation for fade-in effect */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
